@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ Happy New Year 2026 ✨</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      background: radial-gradient(circle at top, #1b2735, #090a0f);
+      overflow:hidden;
+      color:#fff;
+    }
+
+    /* Stars background */
+    body::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 200px 150px, #fff, transparent),
+        radial-gradient(1px 1px at 300px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 500px 300px, #fff, transparent),
+        radial-gradient(1px 1px at 700px 200px, #fff, transparent);
+      background-size:800px 400px;
+      animation: moveStars 60s linear infinite;
+      opacity:0.6;
+    }
+
+    @keyframes moveStars{
+      from{background-position:0 0;}
+      to{background-position:800px 400px;}
+    }
+
+    .container{
+      position:relative;
+      z-index:1;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .glass{
+      max-width:520px;
+      width:100%;
+      padding:50px 35px;
+      border-radius:30px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      text-align:center;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0);} 
+      50%{transform:translateY(-12px);} 
+    }
+
+    h1{
+      font-size:3rem;
+      font-weight:800;
+      background: linear-gradient(90deg,#ffd700,#ff00cc,#00e5ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:15px;
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow{
+      from{text-shadow:0 0 10px rgba(255,215,0,0.4);} 
+      to{text-shadow:0 0 25px rgba(255,215,0,0.9);} 
+    }
+
+    h2{
+      font-weight:400;
+      letter-spacing:2px;
+      margin-bottom:25px;
+      opacity:0.9;
+    }
+
+    p{
+      font-size:1.05rem;
+      line-height:1.7;
+      opacity:0.85;
+    }
+
+    .name{
+      margin-top:30px;
+      font-size:1.2rem;
+      font-weight:600;
+      color:#00e5ff;
+    }
+
+    /* Fireworks */
+    .firework{
+      position:absolute;
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:#ffd700;
+      animation: explode 1.8s ease-out infinite;
+    }
+
+    .firework:nth-child(1){top:20%; left:15%; animation-delay:0s;}
+    .firework:nth-child(2){top:30%; left:80%; animation-delay:0.6s; background:#ff00cc;}
+    .firework:nth-child(3){top:70%; left:25%; animation-delay:1.2s; background:#00e5ff;}
+
+    @keyframes explode{
+      0%{transform:scale(0); opacity:1;}
+      70%{transform:scale(18); opacity:0.6;}
+      100%{transform:scale(25); opacity:0;}
+    }
+
+    footer{
+      position:absolute;
+      bottom:15px;
+      width:100%;
+      text-align:center;
+      font-size:0.8rem;
+      opacity:0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fireworks -->
+  <div class="firework"></div>
+  <div class="firework"></div>
+  <div class="firework"></div>
+
+  <div class="container">
+    <div class="glass">
+      <h1>Happy New Year 2026</h1>
+      <h2>✨ A Fresh Start Begins ✨</h2>
+      <p>
+        May this New Year fill your life with <br>
+        success, happiness, strong confidence <br>
+        and endless opportunities.
+      </p>
+      <div class="name" id="fromName">— With love 💙</div>
+    </div>
+  </div>
+
+  <footer>Designed specially for New Year ✨</footer>
+
+<script>
+  // Get name from URL like ?name=Rahul
+  const params = new URLSearchParams(window.location.search);
+  const userName = params.get('name');
+
+  if(userName){
+    document.getElementById('fromName').innerText = `— With love, ${decodeURIComponent(userName)} 💙`;
+  } else {
+    // Ask name if not present in URL
+    const enteredName = prompt("Apna naam likhiye 👇");
+    if(enteredName){
+      document.getElementById('fromName').innerText = `— With love, ${enteredName} 💙`;
+    }
+  } 💙`;
+  }
+</script>
+
+</body>
+</html>
